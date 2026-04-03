@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vitality Hub | 全身健康檢查專業預約平台</title>
-    <meta name="description" content="Vitality Hub 提供最先進的全身健康檢查預約與管理服務。透過互動式身體地圖了解您的健康需求，選擇最適合的專業健檢方案。">
+    <meta name="description" content="Vitality Hub 提供全方位精準健康檢查預約服務，包含互動式人體掃描地圖、高階 MRI 影像分析與一對一營養諮詢。為您的健康精準把關。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
@@ -53,15 +53,15 @@
                     <div class="body-map">
                         <svg viewBox="0 0 200 500" class="human-svg">
                             <!-- Head -->
-                            <circle class="body-part" data-part="head" cx="100" cy="50" r="30" />
+                            <circle class="body-part" data-part="head" cx="150" cy="80" r="40" aria-label="腦部與五官檢查" tabindex="0" />
                             <!-- Torso -->
-                            <rect class="body-part" data-part="torso" x="70" y="90" width="60" height="150" rx="10" />
+                            <rect class="body-part" data-part="torso" x="110" y="130" width="80" height="150" rx="10" aria-label="胸腹部核心檢查" tabindex="0" />
                             <!-- Arms -->
-                            <rect class="body-part" data-part="arm-l" x="35" y="100" width="25" height="180" rx="5" />
-                            <rect class="body-part" data-part="arm-r" x="140" y="100" width="25" height="180" rx="5" />
+                            <rect class="body-part" data-part="arm-l" x="60" y="150" width="40" height="120" rx="5" aria-label="左上肢檢查" tabindex="0" />
+                            <rect class="body-part" data-part="arm-r" x="200" y="150" width="40" height="120" rx="5" aria-label="右上肢檢查" tabindex="0" />
                             <!-- Legs -->
-                            <rect class="body-part" data-part="leg-l" x="70" y="250" width="25" height="220" rx="5" />
-                            <rect class="body-part" data-part="leg-r" x="105" y="250" width="25" height="220" rx="5" />
+                            <rect class="body-part" data-part="leg-l" x="110" y="290" width="35" height="180" rx="5" aria-label="左下肢檢查" tabindex="0" />
+                            <rect class="body-part" data-part="leg-r" x="155" y="290" width="35" height="180" rx="5" aria-label="右下肢檢查" tabindex="0" />
                         </svg>
                         <div class="scan-line"></div>
                     </div>
@@ -128,9 +128,40 @@
                         <button class="btn-card">聯繫專員</button>
                     </div>
                 </div>
+
+                <!-- New: Data Visualization Section -->
+                <div class="dashboard-stats glass-panel animate-up delay-1" style="margin-top: 50px; padding: 40px;">
+                    <h3>即時健康趨勢分析</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;">
+                        <div>
+                            <p style="color: var(--text-muted); margin-bottom: 10px;">心率波形 (模擬)</p>
+                            <canvas id="heart-rate-chart" style="width: 100%; height: 150px; background: rgba(0,0,0,0.2); border-radius: 8px;"></canvas>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); margin-bottom: 10px;">血壓趨勢 (模擬)</p>
+                            <canvas id="bp-chart" style="width: 100%; height: 150px; background: rgba(0,0,0,0.2); border-radius: 8px;"></canvas>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- New: AI Floating Chat -->
+    <div id="ai-chat" class="glass-panel">
+        <div class="chat-header">
+            <span>PING 智慧預診助理</span>
+            <button id="close-chat">×</button>
+        </div>
+        <div id="chat-body">
+            <div class="msg bot">您好！我是 PING 助理。點擊上方部位，或直接告訴我您的不適感。</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="輸入問題..." aria-label="聊天問題輸入">
+            <button id="send-msg" aria-label="傳送訊息">→</button>
+        </div>
+    </div>
+    <button id="chat-toggle" class="btn-glow" aria-label="開啟智慧預診聊天室">💬</button>
 
     <footer class="glass-footer">
         <div class="container">

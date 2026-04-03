@@ -143,9 +143,87 @@ document.addEventListener('DOMContentLoaded', () => {
         part.addEventListener('click', () => {
             const partId = part.getAttribute('data-part');
             updateInfo(partId);
+            
+            // AI Chat 聯動
+            const data = partsData[partId];
+            if (data) {
+                addMessage(`bot`, `偵測到您對「${data.title}」感興趣。該部位目前的風險評估為 ${data.risk}。您是否有感到任何不適？`);
+            }
         });
     });
 
+    // --- AI Chat Logic ---
+    const chatToggle = document.getElementById('chat-toggle');
+    const aiChat = document.getElementById('ai-chat');
+    const chatBody = document.getElementById('chat-body');
+    const chatInput = aiChat.querySelector('input');
+    const sendBtn = document.getElementById('send-msg');
+    const closeBtn = document.getElementById('close-chat');
+
+    if (chatToggle) {
+        chatToggle.addEventListener('click', () => aiChat.classList.toggle('open'));
+    }
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => aiChat.classList.remove('open'));
+    }
+
+    function addMessage(role, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `msg ${role} animate-up`;
+        msgDiv.textContent = text;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage('user', text);
+            chatInput.value = '';
+            
+            setTimeout(() => {
+                addMessage('bot', '收到您的資訊。系統正在分析中... 建議您預約「核心進階方案」以獲得更深入的診斷。');
+            }, 1000);
+        });
+    }
+
+    // --- Health Charts Logic ---
+    function setupCharts() {
+        const hrCanvas = document.getElementById('heart-rate-chart');
+        const bpCanvas = document.getElementById('bp-chart');
+        if (!hrCanvas || !bpCanvas) return;
+
+        const hrCtx = hrCanvas.getContext('2d');
+        const bpCtx = bpCanvas.getContext('2d');
+        let offset = 0;
+
+        function drawWave(ctx, color, speed, amplitude) {
+            const w = ctx.canvas.width;
+            const h = ctx.canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            
+            for (let x = 0; x < w; x++) {
+                const y = h / 2 + Math.sin(x * speed + offset) * amplitude;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+
+        function animateCharts() {
+            offset += 0.1;
+            drawWave(hrCtx, '#00f2fe', 0.05, 20);
+            drawWave(bpCtx, '#4facfe', 0.03, 15);
+            requestAnimationFrame(animateCharts);
+        }
+        animateCharts();
+    }
+
+    setupCharts();
     // 預設選中頭部
     updateInfo('head');
 
