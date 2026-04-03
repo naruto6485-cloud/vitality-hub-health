@@ -35,6 +35,16 @@ body {
     padding: 0 40px;
 }
 
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
 /* Background Effects */
 .background-glow {
     position: fixed;
@@ -226,6 +236,13 @@ a {
     fill: rgba(0, 242, 254, 0.3);
     stroke: var(--primary);
     filter: drop-shadow(0 0 10px var(--primary));
+    animation: partPulse 2s infinite ease-in-out;
+}
+
+@keyframes partPulse {
+    0% { opacity: 0.8; filter: drop-shadow(0 0 5px var(--primary)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 20px var(--primary)); }
+    100% { opacity: 0.8; filter: drop-shadow(0 0 5px var(--primary)); }
 }
 
 .scan-line {

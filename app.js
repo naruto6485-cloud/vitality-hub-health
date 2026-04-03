@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const partsData = {
         'head': {
             title: '腦部與五官檢查',
+            risk: '中度偏低 (35%)',
+            color: '#4facfe',
             items: [
                 '腦部 MRI / CT 掃描 (中風與腫瘤風險)',
                 '頸動脈超音波 (血管硬化評估)',
@@ -13,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'torso': {
             title: '胸腹部核心檢查',
+            risk: '高度關注 (65%)',
+            color: '#ff4d4d',
             items: [
                 'LDCT 低劑量肺部電腦斷層',
                 '心臟超音波與靜止心電圖',
@@ -23,6 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'arm-l': {
             title: '上肢與周邊血管',
+            risk: '低風險 (15%)',
+            color: '#00f2fe',
             items: [
                 '骨質密度檢測 (DEXA)',
                 '關節超音波',
@@ -32,6 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'arm-r': {
             title: '上肢與周邊血管',
+            risk: '低風險 (15%)',
+            color: '#00f2fe',
             items: [
                 '骨質密度檢測 (DEXA)',
                 '關節超音波',
@@ -41,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'leg-l': {
             title: '下肢與骨骼肌肉',
+            risk: '輕微偏差 (25%)',
+            color: '#f9d423',
             items: [
                 '下肢靜脈曲張評估',
                 '骨鬆風險分析',
@@ -50,6 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'leg-r': {
             title: '下肢與骨骼肌肉',
+            risk: '輕微偏差 (25%)',
+            color: '#f9d423',
             items: [
                 '下肢靜脈曲張評估',
                 '骨鬆風險分析',
@@ -63,23 +75,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const infoCard = document.getElementById('part-info');
     const infoDetails = infoCard.querySelector('.info-details');
 
+    // Canvas 粒子系統
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.5 + 0.1
+            });
+        }
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0, 242, 254, ${p.opacity})`;
+            ctx.fill();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animateParticles();
+
     // 更新資訊卡片函數
     function updateInfo(partId) {
         const data = partsData[partId];
         if (!data) return;
 
-        // 移除所有 active 標籤
         bodyParts.forEach(p => p.classList.remove('active'));
-        
-        // 加入 active 標籤到當前部位
         const activePart = document.querySelector(`.body-part[data-part="${partId}"]`);
         if (activePart) activePart.classList.add('active');
 
-        // 更新文字內容
-        infoCard.querySelector('h3').textContent = data.title;
+        // 更新文字內容與風險標籤
+        infoCard.querySelector('h3').innerHTML = `${data.title} <span style="font-size:0.8rem; padding:4px 10px; border-radius:20px; background:${data.color}; color:#000; margin-left:10px;">風險：${data.risk}</span>`;
         infoCard.querySelector('p').textContent = data.advice;
 
-        // 更新清單
         infoDetails.innerHTML = data.items.map(item => `
             <div class="info-item animate-up">
                 ${item}
