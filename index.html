@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality Hub | 全身健康檢查專業預約平台</title>
+    <meta name="description" content="Vitality Hub 提供最先進的全身健康檢查預約與管理服務。透過互動式身體地圖了解您的健康需求，選擇最適合的專業健檢方案。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="background-glow"></div>
+    
+    <nav class="glass-nav">
+        <div class="container">
+            <div class="logo">Vitality<span>Hub</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#scan">位元掃描</a></li>
+                <li><a href="#packages">方案介紹</a></li>
+                <li><a href="#contact" class="btn-primary">立即預約</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="animate-up">掌握健康，<br><span class="text-gradient">從精準檢查開始</span></h1>
+                    <p class="animate-up delay-1">透過 AI 驅動的分析與專業醫療團隊，為您量身打造全身健康藍圖。預見風險，守護未來。</p>
+                    <div class="hero-btns animate-up delay-2">
+                        <a href="#scan" class="btn-glow">開始自我評估</a>
+                        <a href="#packages" class="btn-outline">查看方案</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Body Scan Section -->
+        <section id="scan" class="body-scan">
+            <div class="container">
+                <div class="section-title">
+                    <h2>互動式<span>位元掃描</span></h2>
+                    <p>選擇下方對應部位，了解專業檢查重點</p>
+                </div>
+                
+                <div class="scan-container">
+                    <div class="body-map">
+                        <svg viewBox="0 0 200 500" class="human-svg">
+                            <!-- Head -->
+                            <circle class="body-part" data-part="head" cx="100" cy="50" r="30" />
+                            <!-- Torso -->
+                            <rect class="body-part" data-part="torso" x="70" y="90" width="60" height="150" rx="10" />
+                            <!-- Arms -->
+                            <rect class="body-part" data-part="arm-l" x="35" y="100" width="25" height="180" rx="5" />
+                            <rect class="body-part" data-part="arm-r" x="140" y="100" width="25" height="180" rx="5" />
+                            <!-- Legs -->
+                            <rect class="body-part" data-part="leg-l" x="70" y="250" width="25" height="220" rx="5" />
+                            <rect class="body-part" data-part="leg-r" x="105" y="250" width="25" height="220" rx="5" />
+                        </svg>
+                        <div class="scan-line"></div>
+                    </div>
+                    
+                    <div class="info-card glass-panel" id="part-info">
+                        <h3>請選擇部位</h3>
+                        <p>點擊左側人體構造以獲取詳細檢查資訊。</p>
+                        <div class="info-details">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="packages">
+            <div class="container">
+                <div class="section-title">
+                    <h2>精選<span>健檢方案</span></h2>
+                </div>
+                
+                <div class="bento-grid">
+                    <div class="package-card glass-card" data-tier="basic">
+                        <div class="card-header">
+                            <h3>基礎防護方案</h3>
+                            <div class="price">NT$ 12,800</div>
+                        </div>
+                        <ul class="features">
+                            <li>常規血液生化檢查</li>
+                            <li>數位 X 光攝影</li>
+                            <li>基礎心電圖</li>
+                            <li>腹部超音波</li>
+                        </ul>
+                        <button class="btn-card">選擇此方案</button>
+                    </div>
+                    
+                    <div class="package-card glass-card featured" data-tier="advanced">
+                        <div class="tag">最熱門</div>
+                        <div class="card-header">
+                            <h3>核心進階方案</h3>
+                            <div class="price">NT$ 26,800</div>
+                        </div>
+                        <ul class="features">
+                            <li>包含基礎防護所有項目</li>
+                            <li>LDCT 肺部電腦斷層</li>
+                            <li>心血管風險評估</li>
+                            <li>過敏原檢測 (36項)</li>
+                        </ul>
+                        <button class="btn-card secondary">優先預約</button>
+                    </div>
+                    
+                    <div class="package-card glass-card" data-tier="elite">
+                        <div class="card-header">
+                            <h3>尊榮全方位方案</h3>
+                            <div class="price">NT$ 58,800</div>
+                        </div>
+                        <ul class="features">
+                            <li>包含進階方案所有項目</li>
+                            <li>全身 MRI 高階影像</li>
+                            <li>基因多型性風險檢測</li>
+                            <li>一對一營養師諮詢</li>
+                        </ul>
+                        <button class="btn-card">聯繫專員</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Vitality<span>Hub</span></div>
+                <p>&copy; 2026 Vitality Hub 健康管理中心。版權所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
