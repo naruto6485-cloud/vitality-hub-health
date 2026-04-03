@@ -403,6 +403,74 @@ a {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* V3: XAI Metrics & Pathway */
+.xai-metrics {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confidence {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.confidence span {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.confidence .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.confidence .progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.confidence .score {
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 1.2rem;
+    text-align: right;
+}
+
+.rationale {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.8rem;
+    border-radius: 8px;
+}
+
+.pathway {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(79, 172, 254, 0.1));
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+}
+
+.pathway p {
+    font-size: 0.95rem;
+    color: var(--secondary);
+}
+
+.main-details {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
 /* AI Chat Floating Widget */
 #ai-chat {
     position: fixed;
